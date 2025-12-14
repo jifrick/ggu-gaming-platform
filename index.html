@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GGU - Global Gaming University</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo" onclick="showPage('home')">
+                    <img src="https://i.pinimg.com/736x/08/83/4c/08834c1f8750b37deb9af4c3abe62404.jpg" alt="GGU Logo"
+                        class="logo-img">
+                    <span class="logo-text">GGU</span>
+                </a>
+
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#" onclick="showPage('home')">Home</a></li>
+                    <li><a href="#" onclick="showPage('videos')">Skill Videos</a></li>
+                    <li><a href="#" onclick="showPage('tests')">Skill Tests</a></li>
+                    <li><a href="#" onclick="showPage('clan')">Create Clan</a></li>
+                    <li><a href="#" onclick="showPage('certificates')">Certificates</a></li>
+                    <li><a href="#" onclick="showPage('leaderboard')">Leaderboard</a></li>
+                    <li><a href="#" class="btn btn-secondary" id="authNavBtn" onclick="handleAuthNavClick()">Login</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-logo-container">
+                        <img src="https://i.pinimg.com/736x/08/83/4c/08834c1f8750b37deb9af4c3abe62404.jpg"
+                            alt="GGU Logo" class="hero-logo">
+                        <h1>Global Gaming University</h1>
+                    </div>
+                    <p>Watch, learn, test your skills, and earn gaming certificates. Level up your gameplay with expert
+                        tutorials and skill assessments.</p>
+
+                    <div class="hero-buttons">
+                        <a href="#" class="btn btn-primary btn-glow" onclick="showPage('tests')">Start Skill Test</a>
+                        <a href="#" class="btn btn-secondary" onclick="showPage('videos')">Browse Skill Videos</a>
+                        <a href="#" class="btn btn-secondary" onclick="showPage('clan')">Create Your Clan</a>
+                    </div>
+
+                    <!-- Login links shown only when not logged in -->
+                    <div class="login-links" id="homeLoginLinks">
+                        <a href="#" onclick="showPage('login')">Gamer Login</a>
+                        <span>|</span>
+                        <a href="#" onclick="showPage('register')">Create Gamer Account</a>
+                    </div>
+
+                    <!-- Dashboard actions shown only when logged in -->
+                    <div class="dashboard-actions" id="homeDashboardActions" style="display: none;">
+                        <a href="#" class="btn btn-primary" onclick="showPage('dashboard')">Go to Dashboard</a>
+                        <a href="#" class="btn btn-secondary" onclick="openProfileEdit()">Edit Profile</a>
+                        <a href="#" class="btn btn-secondary" onclick="logout()">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Level Up Your Gaming Skills</h2>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-play-circle"></i>
+                        </div>
+                        <h3>Skill Videos</h3>
+                        <p>Learn gameplay tactics, mechanics, and strategies from expert YouTube tutorials. Master games
+                            like BGMI, COD, Free Fire and more.</p>
+                        <a href="#" class="btn btn-secondary mt-3" onclick="showPage('videos')">Browse Videos</a>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <h3>Skill Tests & Quizzes</h3>
+                        <p>Test your reaction time, aim precision, strategy decisions, and game knowledge. Complete
+                            assessments to earn your GGU rank.</p>
+                        <a href="#" class="btn btn-secondary mt-3" onclick="showPage('tests')">Take Tests</a>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Create Gaming Clan</h3>
+                        <p>Build your official gaming clan with up to 45 members. Add player IDs, roles, and clan
+                            details to compete as a team.</p>
+                        <a href="#" class="btn btn-secondary mt-3" onclick="showPage('clan')">Create Clan</a>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <h3>Ranks & Gaming Certificates</h3>
+                        <p>Unlock Bronze to Diamond ranks with digital certificates. Showcase your skills with shareable
+                            certificates that recognize your achievements.</p>
+                        <a href="#" class="btn btn-secondary mt-3" onclick="showPage('certificates')">View
+                            Certificates</a>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h3>Global Leaderboard</h3>
+                        <p>Compete with gamers worldwide. Climb the ranks and see where you stand among the GGU
+                            community of skilled players.</p>
+                        <a href="#" class="btn btn-secondary mt-3" onclick="showPage('leaderboard')">View
+                            Leaderboard</a>
+                    </div>
+                </div>
+
+                <div class="notice">
+                    <h4>Important Notice</h4>
+                    <p>GGU is a gaming-based skill and entertainment platform. Certificates are for skills &
+                        entertainment only, not academic degrees. No job guarantee or placement promise is made.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="feature-card text-center">
+                    <h2 class="section-title">Ready to Level Up Your Gaming Skills?</h2>
+                    <p class="mb-4">Join thousands of gamers who are improving their skills and earning recognition
+                        through GGU.</p>
+                    <div class="hero-buttons">
+                        <a href="#" class="btn btn-primary btn-glow" onclick="showPage('register')"
+                            id="createAccountBtn">Create Gamer Account</a>
+                        <a href="#" class="btn btn-secondary" onclick="showPage('login')" id="loginBtn">Gamer Login</a>
+                        <a href="#" class="btn btn-secondary" onclick="showPage('clan')">Create Gaming Clan</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login" class="page">
+        <section class="auth-section">
+            <div class="container">
+                <div class="auth-container">
+                    <h2 class="auth-title">Gamer Login</h2>
+
+                    <div id="loginAlert" class="alert" style="display: none;"></div>
+
+                    <div class="loading-spinner" id="loginLoading">
+                        <div class="spinner"></div>
+                        <p>Please wait...</p>
+                    </div>
+
+                    <div class="social-login">
+                        <div class="social-login-title">Continue with</div>
+                        <div class="social-login-buttons">
+                            <button class="btn-social btn-google" onclick="signInWithGoogle()">
+                                <i class="fab fa-google social-icon google-icon"></i>
+                                <span>Continue with Google</span>
+                            </button>
+                            <button class="btn-social btn-facebook" onclick="signInWithFacebook()">
+                                <i class="fab fa-facebook social-icon facebook-icon"></i>
+                                <span>Continue with Facebook</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="social-login-title">Or</div>
+
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="loginIdentifier">GGU ID or Email</label>
+                            <input type="text" id="loginIdentifier" class="form-control"
+                                placeholder="Enter your GGU ID or email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" class="form-control"
+                                placeholder="Enter your password" required>
+                            <a href="#" class="forgot-password" onclick="forgotPassword()">Forgot Password?</a>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-glow" style="width: 100%;" id="loginSubmitBtn">
+                            Login as Gamer
+                        </button>
+                    </form>
+
+                    <div class="auth-link">
+                        Don't have an account? <a href="#" onclick="showPage('register')">Create Account</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Register Page -->
+    <div id="register" class="page">
+        <section class="auth-section">
+            <div class="container">
+                <div class="auth-container">
+                    <h2 class="auth-title">Create Gamer Account</h2>
+
+                    <div id="registerAlert" class="alert" style="display: none;"></div>
+
+                    <div class="loading-spinner" id="registerLoading">
+                        <div class="spinner"></div>
+                        <p>Creating your account...</p>
+                    </div>
+
+                    <div class="social-login">
+                        <div class="social-login-title">Continue with</div>
+                        <div class="social-login-buttons">
+                            <button class="btn-social btn-google" onclick="signInWithGoogle()">
+                                <i class="fab fa-google social-icon google-icon"></i>
+                                <span>Continue with Google</span>
+                            </button>
+                            <button class="btn-social btn-facebook" onclick="signInWithFacebook()">
+                                <i class="fab fa-facebook social-icon facebook-icon"></i>
+                                <span>Continue with Facebook</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="social-login-title">Or</div>
+
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label for="registerUsername">Username *</label>
+                            <input type="text" id="registerUsername" class="form-control"
+                                placeholder="Choose a unique username (3-20 characters)" required minlength="3"
+                                maxlength="20">
+                            <div class="text-secondary mt-1" style="font-size: 0.8rem;">This will be your display name
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerEmail">Email Address *</label>
+                            <input type="email" id="registerEmail" class="form-control" placeholder="Enter your email"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerPassword">Create Password *</label>
+                            <input type="password" id="registerPassword" class="form-control"
+                                placeholder="Create a strong password" required>
+                            <div class="password-strength" id="passwordStrength"></div>
+                            <div class="password-rules" id="passwordRules">
+                                <div id="ruleLength" class="rule-not-met">• At least 8 characters</div>
+                                <div id="ruleLower" class="rule-not-met">• Contains lowercase letter</div>
+                                <div id="ruleUpper" class="rule-not-met">• Contains uppercase letter</div>
+                                <div id="ruleNumber" class="rule-not-met">• Contains number</div>
+                                <div id="ruleSpecial" class="rule-not-met">• Contains special character (!@#$%^&*)</div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerConfirmPassword">Confirm Password *</label>
+                            <input type="password" id="registerConfirmPassword" class="form-control"
+                                placeholder="Confirm your password" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-glow" style="width: 100%;"
+                            id="registerSubmitBtn">
+                            Create Gamer Account
+                        </button>
+                    </form>
+
+                    <div class="auth-link">
+                        Already have an account? <a href="#" onclick="showPage('login')">Login here</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Profile Edit Modal -->
+    <div id="profileModal" class="profile-modal">
+        <div class="profile-modal-content">
+            <button class="close-profile-modal" onclick="closeProfileModal()">&times;</button>
+            <h2 class="auth-title">Edit Profile</h2>
+
+            <div id="profileAlert" class="alert" style="display: none;"></div>
+
+            <div class="loading-spinner" id="profileLoading">
+                <div class="spinner"></div>
+                <p>Saving changes...</p>
+            </div>
+
+            <form id="profileForm">
+                <div class="form-group">
+                    <label for="editUsername">Username *</label>
+                    <input type="text" id="editUsername" class="form-control" placeholder="Enter your username" required
+                        minlength="3" maxlength="20">
+                    <div class="text-secondary mt-1" style="font-size: 0.8rem;">This will be your display name</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="editEmail">Email Address *</label>
+                    <input type="email" id="editEmail" class="form-control" placeholder="Enter your email" required
+                        disabled>
+                    <div class="text-secondary mt-1" style="font-size: 0.8rem;">Email cannot be changed</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="editFullName">Full Name (Optional)</label>
+                    <input type="text" id="editFullName" class="form-control" placeholder="Enter your full name">
+                </div>
+
+                <div class="form-group">
+                    <label for="currentPassword">Current Password (to change password)</label>
+                    <input type="password" id="currentPassword" class="form-control"
+                        placeholder="Enter current password">
+                </div>
+
+                <div class="form-group">
+                    <label for="newPassword">New Password</label>
+                    <input type="password" id="newPassword" class="form-control" placeholder="Enter new password">
+                    <div class="password-strength" id="newPasswordStrength"></div>
+                    <div class="password-rules" id="newPasswordRules">
+                        <div id="newRuleLength" class="rule-not-met">• At least 8 characters</div>
+                        <div id="newRuleLower" class="rule-not-met">• Contains lowercase letter</div>
+                        <div id="newRuleUpper" class="rule-not-met">• Contains uppercase letter</div>
+                        <div id="newRuleNumber" class="rule-not-met">• Contains number</div>
+                        <div id="newRuleSpecial" class="rule-not-met">• Contains special character (!@#$%^&*)</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmNewPassword">Confirm New Password</label>
+                    <input type="password" id="confirmNewPassword" class="form-control"
+                        placeholder="Confirm new password">
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-glow" style="width: 100%; margin-top: 20px;"
+                    id="profileSubmitBtn">
+                    <i class="fas fa-save mr-2"></i> Save Changes
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div id="forgotPasswordModal" class="profile-modal">
+        <div class="profile-modal-content">
+            <button class="close-profile-modal" onclick="closeForgotPasswordModal()">&times;</button>
+            <h2 class="auth-title">Forgot Password</h2>
+
+            <div id="forgotPasswordAlert" class="alert" style="display: none;"></div>
+
+            <div class="loading-spinner" id="forgotPasswordLoading">
+                <div class="spinner"></div>
+                <p>Sending reset link...</p>
+            </div>
+
+            <p class="text-secondary mb-4">Enter your GGU ID or email to receive a password reset link.</p>
+
+            <form id="forgotPasswordForm">
+                <div class="form-group">
+                    <label for="forgotPasswordIdentifier">GGU ID or Email</label>
+                    <input type="text" id="forgotPasswordIdentifier" class="form-control"
+                        placeholder="Enter your GGU ID or email" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-glow" style="width: 100%; margin-top: 20px;"
+                    id="forgotPasswordSubmitBtn">
+                    <i class="fas fa-envelope mr-2"></i> Send Reset Link
+                </button>
+            </form>
+
+            <div class="auth-link mt-3">
+                Remembered your password? <a href="#" onclick="closeForgotPasswordModal(); showPage('login')">Login
+                    here</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard" class="page">
+        <section class="dashboard-section">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h1 class="welcome-message" id="welcomeMessage">Welcome, Gamer</h1>
+                    <p class="text-secondary">Track your progress, watch skill videos, take tests, and earn
+                        certificates.</p>
+
+                    <div class="profile-actions">
+                        <button class="btn btn-primary" onclick="openProfileEdit()">
+                            <i class="fas fa-user-edit mr-2"></i> Edit Profile
+                        </button>
+                        <button class="btn btn-secondary" onclick="showPage('clan')">
+                            <i class="fas fa-users mr-2"></i> Manage Clan
+                        </button>
+                        <button class="btn btn-secondary" onclick="showPage('certificates')">
+                            <i class="fas fa-award mr-2"></i> My Certificates
+                        </button>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="videosWatchedStat">0</div>
+                        <div class="stat-label">Skill Videos Watched</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-value" id="testsCompletedStat">0</div>
+                        <div class="stat-label">Tests Completed</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-value" id="certificatesEarnedStat">0</div>
+                        <div class="stat-label">Certificates Earned</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalScoreStat">0</div>
+                        <div class="stat-label">Total Score</div>
+                    </div>
+                </div>
+
+                <div class="feature-card mt-4" id="userClanCard" style="display: none;">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>My Gaming Clan</h3>
+                    <p class="mb-3" id="clanInfoText">You are part of a gaming clan. Manage your clan and compete with
+                        other teams.</p>
+                    <button class="btn btn-primary" onclick="showPage('clanDashboard')">View Clan Dashboard</button>
+                </div>
+
+                <h2 class="dashboard-section-title">Your Recent Videos</h2>
+                <div class="videos-grid" id="dashboardVideosGrid">
+                    <!-- Recent videos will be loaded here -->
+                </div>
+
+                <h2 class="dashboard-section-title mt-5">Available Tests</h2>
+                <div class="tests-grid" id="dashboardTestsGrid">
+                    <!-- Available tests will be loaded here -->
+                </div>
+
+                <div class="text-center mt-5">
+                    <button class="btn btn-secondary" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Verify Email Page -->
+    <div id="verifyEmail" class="page">
+        <section class="auth-section">
+            <div class="container">
+                <div class="verify-container">
+                    <div class="verify-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h2 class="auth-title">Verify Your Email</h2>
+                    <p class="text-secondary mb-4">We've sent a verification email to your inbox. Please check your
+                        email and click the verification link to activate your account.</p>
+                    <div id="verifyAlert" class="alert" style="display: none;"></div>
+                    <div class="mt-4">
+                        <button class="btn btn-secondary mr-2" onclick="showPage('login')">Back to Login</button>
+                        <button class="btn btn-primary" onclick="resendVerificationEmail()">Resend Verification
+                            Email</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Videos Page -->
+    <div id="videos" class="page">
+        <section class="section">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h1 class="section-title">Skill Videos</h1>
+                    <p class="text-secondary">Learn from expert tutorials and improve your gaming skills</p>
+                </div>
+
+                <div class="videos-grid" id="videosGrid">
+                    <!-- Videos will be loaded here -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Tests Page -->
+    <div id="tests" class="page">
+        <section class="section">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h1 class="section-title">Skill Tests</h1>
+                    <p class="text-secondary">Test your gaming skills and earn certificates</p>
+                </div>
+
+                <div class="tests-grid" id="testsGrid">
+                    <!-- Tests will be loaded here -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Create Clan Page -->
+    <div id="clan" class="page">
+        <section class="clan-section">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h1 class="section-title">Create Your Gaming Clan</h1>
+                    <p class="text-secondary">Build your official clan and add up to 45 members for certificate
+                        eligibility.</p>
+                </div>
+
+                <div class="rules-box">
+                    <h4>Clan Creation Rules:</h4>
+                    <ul>
+                        <li><strong>Minimum members required:</strong> 4</li>
+                        <li><strong>Maximum members allowed:</strong> 45</li>
+                        <li>All members must submit correct Player IDs</li>
+                        <li>Leader can edit the clan anytime</li>
+                        <li>Clan must be verified for tournament participation</li>
+                    </ul>
+                </div>
+
+                <div class="clan-form-container" id="clanFormContainer">
+                    <div id="clanAlert" class="alert" style="display: none;"></div>
+
+                    <div class="loading-spinner" id="clanLoading">
+                        <div class="spinner"></div>
+                        <p>Loading clan data...</p>
+                    </div>
+
+                    <form id="clanForm">
+                        <div class="form-section">
+                            <h3 class="form-section-title">Clan Details</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="clanName">Clan Name *</label>
+                                    <input type="text" id="clanName" class="form-control"
+                                        placeholder="Enter your clan name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="clanTag">Clan Tag / Short Code (optional)</label>
+                                    <input type="text" id="clanTag" class="form-control"
+                                        placeholder="E.g., TSM, OG, FAZE">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="gameName">Game Name *</label>
+                                    <select id="gameName" class="form-control" required>
+                                        <option value="">Select Game</option>
+                                        <option value="BGMI">BGMI</option>
+                                        <option value="Call of Duty Mobile">Call of Duty Mobile</option>
+                                        <option value="Free Fire">Free Fire</option>
+                                        <option value="PUBG Mobile">PUBG Mobile</option>
+                                        <option value="Valorant">Valorant</option>
+                                        <option value="League of Legends">League of Legends</option>
+                                        <option value="DOTA 2">DOTA 2</option>
+                                        <option value="CS:GO">CS:GO</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="clanId">Clan ID / Guild ID *</label>
+                                    <input type="text" id="clanId" class="form-control"
+                                        placeholder="Enter your clan's official ID" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="region">Region / Server *</label>
+                                    <select id="region" class="form-control" required>
+                                        <option value="">Select Region</option>
+                                        <option value="Asia">Asia</option>
+                                        <option value="Europe">Europe</option>
+                                        <option value="North America">North America</option>
+                                        <option value="South America">South America</option>
+                                        <option value="Middle East">Middle East</option>
+                                        <option value="Oceania">Oceania</option>
+                                        <option value="Global">Global</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="otherGame" id="otherGameLabel" style="display: none;">Specify Game
+                                        Name</label>
+                                    <input type="text" id="otherGame" class="form-control" placeholder="Enter game name"
+                                        style="display: none;">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="clanDescription">Clan Description (optional)</label>
+                                <textarea id="clanDescription" class="form-control" rows="3"
+                                    placeholder="Describe your clan, its goals, achievements, etc."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3 class="form-section-title">Clan Logo / Banner</h3>
+                            <div class="file-upload" onclick="document.getElementById('clanLogoInput').click()">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Click to upload clan logo or banner</p>
+                                <p class="file-info">Recommended: 500x500px, JPG/PNG format</p>
+                                <input type="file" id="clanLogoInput" accept="image/*" style="display: none;"
+                                    onchange="previewClanLogo(event)">
+                            </div>
+                            <div id="logoPreviewContainer" class="hidden">
+                                <img id="logoPreview" class="clan-logo-preview" src="" alt="Clan Logo Preview">
+                                <button type="button" class="btn btn-remove-member mt-2" onclick="removeLogo()">Remove
+                                    Logo</button>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3 class="form-section-title">Clan Members</h3>
+                            <p class="text-secondary mb-3">Add clan members with their player IDs and roles. You need at
+                                least 4 members to create a clan.</p>
+
+                            <div id="membersContainer">
+                                <!-- Member rows will be added here -->
+                            </div>
+
+                            <div class="text-center mt-3">
+                                <button type="button" class="btn btn-add-member" onclick="addMemberRow()">
+                                    <i class="fas fa-plus"></i> Add Member
+                                </button>
+                            </div>
+
+                            <div class="members-count mt-4">
+                                <span id="memberCount">0</span> / 45 members added
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <div class="clan-preview">
+                                <h3>Clan Preview</h3>
+                                <div id="clanLogoPreview" class="clan-logo-preview">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="clan-info-grid">
+                                    <div class="clan-info-item">
+                                        <div class="clan-info-label">Clan Name</div>
+                                        <div class="clan-info-value" id="previewClanName">-</div>
+                                    </div>
+                                    <div class="clan-info-item">
+                                        <div class="clan-info-label">Clan Tag</div>
+                                        <div class="clan-info-value" id="previewClanTag">-</div>
+                                    </div>
+                                    <div class="clan-info-item">
+                                        <div class="clan-info-label">Game</div>
+                                        <div class="clan-info-value" id="previewGame">-</div>
+                                    </div>
+                                    <div class="clan-info-item">
+                                        <div class="clan-info-label">Region</div>
+                                        <div class="clan-info-value" id="previewRegion">-</div>
+                                    </div>
+                                </div>
+                                <div class="members-count">
+                                    <span id="previewMemberCount">0</span> members
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-primary btn-glow" id="submitClanBtn">
+                                <i class="fas fa-save"></i> Create Clan
+                            </button>
+                            <button type="button" class="btn btn-secondary ml-2" onclick="cancelClanCreation()">
+                                Cancel
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Clan Dashboard Page -->
+    <div id="clanDashboard" class="page">
+        <section class="clan-dashboard">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h1 class="section-title">My Gaming Clan</h1>
+                    <p class="text-secondary">Manage your clan, view members, and track progress</p>
+                </div>
+
+                <div id="clanDashboardAlert" class="alert" style="display: none;"></div>
+
+                <div class="clan-header" id="clanHeader">
+                    <!-- Clan info will be loaded here -->
+                </div>
+
+                <h2 class="dashboard-section-title">Clan Members</h2>
+                <div class="clan-members-grid" id="clanMembersGrid">
+                    <!-- Clan members will be loaded here -->
+                </div>
+
+                <div class="text-center mt-5">
+                    <button class="btn btn-primary" onclick="editClan()">
+                        <i class="fas fa-edit"></i> Edit Clan
+                    </button>
+                    <button class="btn btn-secondary ml-2" onclick="showPage('dashboard')">
+                        Back to Dashboard
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Certificates Page -->
+    <div id="certificates" class="page">
+        <section class="section">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h1 class="section-title">Certificates</h1>
+                    <p class="text-secondary">Showcase your gaming achievements with digital certificates</p>
+                </div>
+
+                <div class="videos-grid" id="certificatesGrid">
+                    <!-- Certificates will be loaded here -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Leaderboard Page -->
+    <div id="leaderboard" class="page">
+        <section class="section">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h1 class="section-title">Global Leaderboard</h1>
+                    <p class="text-secondary">See where you stand among the GGU community</p>
+                </div>
+
+                <table class="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th class="rank">Rank</th>
+                            <th>Gamer</th>
+                            <th>GGU ID</th>
+                            <th>Rank</th>
+                            <th>Total Score</th>
+                            <th>Tests Completed</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboardBody">
+                        <!-- Leaderboard data will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- Legal Hub Page -->
+    <div id="legal-hub" class="page">
+        <section class="section">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h1 class="section-title">Legal Information</h1>
+                    <p class="text-secondary">Important legal documents and policies for GGU users</p>
+                </div>
+
+                <div class="legal-links">
+                    <div class="legal-link-card" onclick="showPage('legal-disclaimer')">
+                        <div class="feature-icon">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <h3>Legal Disclaimer</h3>
+                        <p>Important information about the nature of GGU and what we provide</p>
+                        <button class="btn btn-secondary">View Document</button>
+                    </div>
+
+                    <div class="legal-link-card" onclick="showPage('terms-conditions')">
+                        <div class="feature-icon">
+                            <i class="fas fa-file-contract"></i>
+                        </div>
+                        <h3>Terms & Conditions</h3>
+                        <p>Rules and guidelines for using the GGU platform</p>
+                        <button class="btn btn-secondary">View Document</button>
+                    </div>
+
+                    <div class="legal-link-card" onclick="showPage('privacy-policy')">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Privacy Policy</h3>
+                        <p>How we collect, use, and protect your personal information</p>
+                        <button class="btn btn-secondary">View Document</button>
+                    </div>
+
+                    <div class="legal-link-card" onclick="showPage('refund-policy')">
+                        <div class="feature-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <h3>Refund Policy</h3>
+                        <p>Our policies regarding refunds for premium certificates</p>
+                        <button class="btn btn-secondary">View Document</button>
+                    </div>
+
+                    <div class="legal-link-card" onclick="showPage('cookie-policy')">
+                        <div class="feature-icon">
+                            <i class="fas fa-cookie-bite"></i>
+                        </div>
+                        <h3>Cookie Policy</h3>
+                        <p>Information about cookies and how we use them</p>
+                        <button class="btn btn-secondary">View Document</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Legal Disclaimer Page -->
+    <div id="legal-disclaimer" class="page">
+        <section class="section">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h1 class="section-title">Legal Disclaimer</h1>
+                    <button class="btn btn-secondary" onclick="showPage('legal-hub')">Back to Legal Hub</button>
+                </div>
+                <div class="feature-card">
+                    <h4>Not an Accredited Educational Institution</h4>
+                    <p>Global Gaming University (GGU) is <strong>NOT</strong> an accredited university, college, or
+                        formal educational institution. We are a skill development platform designed specifically for
+                        gamers to improve their gameplay, reaction time, and strategic thinking.</p>
+                    <p>The "Certificates" issued by GGU are for <strong>entertainment and skill recognition purposes
+                            only</strong>. They are not academic degrees, diplomas, or recognized professional
+                        certifications in any formal sector outside of the GGU platform.</p>
+                    <p>Participation in GGU does not guarantee employment, professional gaming contracts, or any career
+                        advancement.</p>
+                    <p><em>"This is not an original university, it is for gamers' skill development."</em></p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Terms & Conditions Page -->
+    <div id="terms-conditions" class="page">
+        <section class="section">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h1 class="section-title">Terms & Conditions</h1>
+                    <button class="btn btn-secondary" onclick="showPage('legal-hub')">Back to Legal Hub</button>
+                </div>
+                <div class="feature-card">
+                    <h4>User Agreement</h4>
+                    <p>By using the GGU platform, you agree to treat others with respect. Harassment, cheating, or any
+                        form of toxic behavior will result in an immediate ban.</p>
+                    <h4>Account Responsibility</h4>
+                    <p>You are responsible for maintaining the security of your account credentials. GGU is not liable
+                        for any loss resulting from unauthorized access to your account.</p>
+                    <h4>Platform Usage</h4>
+                    <p>GGU services are provided "as is". We reserve the right to modify or discontinue services at any
+                        time.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Privacy Policy Page -->
+    <div id="privacy-policy" class="page">
+        <section class="section">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h1 class="section-title">Privacy Policy</h1>
+                    <button class="btn btn-secondary" onclick="showPage('legal-hub')">Back to Legal Hub</button>
+                </div>
+                <div class="feature-card">
+                    <h4>Data Collection</h4>
+                    <p>We collect basic information such as your email, username, and gaming statistics to provide our
+                        services.</p>
+                    <h4>Data Usage</h4>
+                    <p>Your data is used to track your progress, generate certificates, and display leaderboard
+                        rankings.</p>
+                    <h4>Third Parties</h4>
+                    <p>We do not sell your personal data to third parties. We use Supabase for data storage and
+                        authentication.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Refund Policy Page -->
+    <div id="refund-policy" class="page">
+        <section class="section">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h1 class="section-title">Refund Policy</h1>
+                    <button class="btn btn-secondary" onclick="showPage('legal-hub')">Back to Legal Hub</button>
+                </div>
+                <div class="feature-card">
+                    <h4>Digital Goods</h4>
+                    <p>Due to the nature of digital goods, refunds are generally not provided for premium certificates
+                        or digital assets once they have been accessed or downloaded.</p>
+                    <h4>Exceptions</h4>
+                    <p>If you experience technical issues that prevent you from accessing your purchased content, please
+                        contact support for assistance.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Cookie Policy Page -->
+    <div id="cookie-policy" class="page">
+        <section class="section">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h1 class="section-title">Cookie Policy</h1>
+                    <button class="btn btn-secondary" onclick="showPage('legal-hub')">Back to Legal Hub</button>
+                </div>
+                <div class="feature-card">
+                    <h4>Cookie Usage</h4>
+                    <p>GGU uses cookies to maintain your login session and preferences. By using our site, you consent
+                        to the use of these essential cookies.</p>
+                    <h4>Tracking</h4>
+                    <p>We may use anonymous analytics cookies to understand how users interact with our platform to
+                        improve the experience.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="page">
+        <section class="dashboard-section">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h1 class="welcome-message">Admin Dashboard <span class="rank-badge"
+                            style="background-color: rgba(255,0,255,0.2); color: var(--secondary); border-color: var(--secondary);">Platform
+                            Control Panel</span></h1>
+                    <p class="text-secondary">Manage the GGU platform, videos, tests, gamers, and certificates.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalGamersStat">0</div>
+                        <div class="stat-label">Total Gamers</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalVideosStat">0</div>
+                        <div class="stat-label">Skill Videos</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalTestsStat">0</div>
+                        <div class="stat-label">Tests Available</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalCertificatesStat">0</div>
+                        <div class="stat-label">Certificates Issued</div>
+                    </div>
+                </div>
+
+                <h2 class="dashboard-section-title">Admin Tools</h2>
+                <div class="admin-tools">
+                    <div class="tool-card">
+                        <h4>User Management</h4>
+                        <p>View, manage, and search all gamer accounts in the platform.</p>
+                        <div class="tool-actions">
+                            <button class="btn btn-primary" onclick="manageUsers()">Manage Users</button>
+                        </div>
+                    </div>
+
+                    <div class="tool-card">
+                        <h4>Content Management</h4>
+                        <p>Add, edit, or remove skill videos and tests from the platform.</p>
+                        <div class="tool-actions">
+                            <button class="btn btn-primary" onclick="manageContent()">Manage Content</button>
+                        </div>
+                    </div>
+
+                    <div class="tool-card">
+                        <h4>Analytics Dashboard</h4>
+                        <p>View platform statistics, user activity, and performance metrics.</p>
+                        <div class="tool-actions">
+                            <button class="btn btn-primary" onclick="viewAnalytics()">View Analytics</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button class="btn btn-secondary" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="logo" style="justify-content: flex-start; margin-bottom: 15px;">
+                        <img src="https://i.pinimg.com/736x/08/83/4c/08834c1f8750b37deb9af4c3abe62404.jpg"
+                            alt="GGU Logo" class="logo-img" style="height: 40px; width: 40px;">
+                        <span class="logo-text" style="font-size: 1.5rem;">GGU</span>
+                    </div>
+                    <p class="legal">Global Gaming University is a gaming-based skill and entertainment platform.
+                        Certificates are not academic degrees and do not replace formal education.</p>
+                    <a href="#" class="secret-admin-link" onclick="showAdminLogin()">Platform Admin</a>
+                </div>
+
+                <ul class="footer-links">
+                    <li><a href="#" onclick="showPage('home')">Home</a></li>
+                    <li><a href="#" onclick="showPage('videos')">Skill Videos</a></li>
+                    <li><a href="#" onclick="showPage('tests')">Skill Tests</a></li>
+                    <li><a href="#" onclick="showPage('legal-hub')">Legal</a></li>
+                    <li><a href="#" onclick="showAdminLogin()"
+                            style="color: #333; text-decoration: none; cursor: default;">Platform Admin</a></li>
+                </ul>
+
+                <div class="footer-column">
+                    <h4>Legal Documents</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="showPage('legal-disclaimer')">Legal Disclaimer</a></li>
+                        <li><a href="#" onclick="showPage('terms-conditions')">Terms & Conditions</a></li>
+                        <li><a href="#" onclick="showPage('privacy-policy')">Privacy Policy</a></li>
+                        <li><a href="#" onclick="showPage('refund-policy')">Refund Policy</a></li>
+                        <li><a href="#" onclick="showPage('cookie-policy')">Cookie Policy</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Monetisation Info</h4>
+                    <p class="legal">GGU earns from ads, YouTube revenue, and premium certificates. Some future features
+                        like tournaments or special badges may be paid.</p>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2023-2024 Global Gaming University (GGU). All rights reserved. This is a gaming skill &
+                    entertainment platform.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Admin Login Modal -->
+    <div id="adminModal" class="admin-modal">
+        <div class="admin-modal-content">
+            <button class="close-admin-modal" onclick="closeAdminModal()">&times;</button>
+            <h2 class="auth-title">Admin Access</h2>
+            <p class="text-secondary mb-3">Enter admin credentials to access the admin panel.</p>
+
+            <div id="adminAlert" class="alert" style="display: none;"></div>
+
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label for="adminEmail">Admin Email</label>
+                    <input type="email" id="adminEmail" class="form-control" placeholder="Enter admin email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="adminPassword">Admin Password</label>
+                    <input type="password" id="adminPassword" class="form-control" placeholder="Enter admin password"
+                        required>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-glow" style="width: 100%;" id="adminLoginBtn">
+                    Login as Admin
+                </button>
+            </form>
+
+            <p class="legal mt-3">Note: Admin access is restricted to platform administrators only.</p>
+        </div>
+    </div>
+
+    <!-- Active Test Page (Not a Modal) -->
+    <div id="activeTestPage" class="page">
+        <section class="section">
+            <div class="container" style="max-width: 800px;">
+                <div class="test-header mb-4"
+                    style="background: var(--surface); padding: 20px; border-radius: 12px; border-left: 4px solid var(--primary); display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <h1 id="testTitle" style="margin: 0; font-size: 1.8rem;">Skill Test</h1>
+                        <p class="text-secondary" style="margin: 5px 0 0;">Good luck, Gamer!</p>
+                    </div>
+                    <button class="btn btn-secondary btn-sm" onclick="closeTestPage()">Exit Test</button>
+                </div>
+
+                <div id="testBody" class="test-body">
+                    <!-- Questions will be loaded here -->
+                </div>
+
+                <div id="testFooter" class="test-footer mt-4" style="text-align: right;">
+                    <button class="btn btn-primary btn-glow" id="submitTestBtn" onclick="submitTest()"
+                        style="padding: 12px 30px; font-size: 1.1rem;">
+                        Submit & Finish <i class="fas fa-check-circle ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Test Result Modal -->
+    <div id="testResultModal" class="test-modal" style="display: none;">
+        <div class="test-modal-content text-center">
+            <h2 class="mb-4">Test Results</h2>
+            <div class="score-circle">
+                <span id="scorePercentage">0%</span>
+            </div>
+            <h3 id="scoreText" class="mb-3">You scored 0/10</h3>
+            <p id="scoreMessage" class="text-secondary mb-4"></p>
+
+            <button class="btn btn-primary" onclick="closeResultModal()">Close</button>
+            <button id="claimCertificateBtn" class="btn btn-warning mt-2" style="display: none;"
+                onclick="showCertificateModal()">
+                <i class="fas fa-certificate"></i> Claim Certificate
+            </button>
+        </div>
+    </div>
+
+    <!-- Certificate Modal -->
+    <div id="certificateModal" class="test-modal" style="display: none;">
+        <div class="test-modal-content certificate-modal-content" style="max-width: 800px;">
+            <span class="close-modal" onclick="closeModal('certificateModal')">&times;</span>
+
+            <div id="certificateToPrint" class="certificate-container">
+                <div class="certificate-border">
+                    <div class="certificate-header">
+                        <i class="fas fa-award certificate-icon"></i>
+                        <h2>Certificate of Achievement</h2>
+                        <p>Global Gaming University</p>
+                    </div>
+
+                    <div class="certificate-body">
+                        <p>This certifies that</p>
+                        <h3 id="certStudentName">Player Name</h3>
+                        <p>has successfully completed the skill assessment for</p>
+                        <h4 id="certTestName">Free Fire Master Class</h4>
+                        <p>with a score of <span id="certScore">100%</span></p>
+                    </div>
+
+                    <div class="certificate-footer">
+                        <div class="signature">
+                            <div class="sig-line"></div>
+                            <p>GGU Instructor</p>
+                        </div>
+                        <div class="date-section">
+                            <p id="certDate">December 12, 2025</p>
+                            <div class="sig-line"></div>
+                            <p>Date</p>
+                        </div>
+                    </div>
+
+                    <div class="certificate-id">
+                        ID: <span id="certId">GGU-CERT-0000</span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary mt-4" style="width: 100%;" onclick="downloadCertificate()">
+                <i class="fas fa-download"></i> Download Certificate
+            </button>
+        </div>
+    </div>
+
+    <!-- Create Clan Modal -->
+    <div id="createClanModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('createClanModal')">&times;</span>
+            <h2 class="text-center mb-4">Create Your Clan</h2>
+            <form onsubmit="handleCreateClan(event)">
+                <div class="form-group">
+                    <label>Clan Name</label>
+                    <input type="text" id="newClanName" class="form-control" required maxlength="20">
+                </div>
+                <div class="form-group">
+                    <label>Clan Tag (3-4 chars)</label>
+                    <input type="text" id="newClanTag" class="form-control" required maxlength="4"
+                        style="text-transform: uppercase;">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="newClanDesc" class="form-control" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-glow" style="width: 100%;">Create Clan</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- User Management Modal -->
+    <div id="userManagementModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 900px;">
+            <span class="close-modal" onclick="closeModal('userManagementModal')">&times;</span>
+            <h2 class="text-center mb-4">User Management</h2>
+            <div class="table-container" style="max-height: 400px; overflow-y: auto;">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Joined</th>
+                            <th>Username</th>
+                            <th>GGU ID</th>
+                            <th>Email</th>
+                            <th>Score</th>
+                        </tr>
+                    </thead>
+                    <tbody id="userListBody">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Join Clan Modal -->
+    <div id="joinClanModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 600px;">
+            <span class="close-modal" onclick="closeModal('joinClanModal')">&times;</span>
+            <h2 class="text-center mb-4">Find a Clan</h2>
+            <div class="form-group">
+                <input type="text" id="searchClanInput" class="form-control" placeholder="Search by name or tag..."
+                    onkeyup="searchClans()">
+            </div>
+            <div id="clanSearchResults" class="clan-list">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
