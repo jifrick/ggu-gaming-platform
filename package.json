@@ -1,0 +1,20 @@
+{
+  "name": "ggu-gaming-platform",
+  "version": "1.0.0",
+  "description": "Global Gaming University - Skill Test Platform",
+  "scripts": {
+    "start": "serve .",
+    "dev": "serve ."
+  },
+  "keywords": [
+    "gaming",
+    "education",
+    "supabase",
+    "static"
+  ],
+  "author": "GGU Team",
+  "license": "MIT",
+  "devDependencies": {
+    "serve": "^14.2.0"
+  }
+}

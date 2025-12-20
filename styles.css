@@ -1327,132 +1327,308 @@ footer {
     padding-left: 0;
 }
 
-/* Certificate Styles */
-.certificate-modal-content {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-}
-
-.certificate-container {
-    background: white;
-    color: #333;
-    padding: 20px;
-    position: relative;
-    max-width: 800px;
-    margin: 0 auto;
-    font-family: 'Times New Roman', serif;
-}
-
-.certificate-border {
-    border: 10px solid #c5a059;
-    /* Gold border */
-    padding: 40px;
-    position: relative;
-    background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)),
-        url('https://www.transparenttextures.com/patterns/cubes.png');
-}
-
-.certificate-header {
-    text-align: center;
-    margin-bottom: 30px;
-}
-
-.certificate-icon {
-    font-size: 4rem;
-    color: #c5a059;
-    margin-bottom: 15px;
-}
-
-.certificate-header h2 {
-    font-size: 3rem;
-    color: #333;
-    text-transform: uppercase;
-    letter-spacing: 2px;
+/* Certificate Styles - Professional Re-design */
+/* --- PORTRAIT CERTIFICATE STYLES --- */
+@page {
+    size: A4 portrait;
     margin: 0;
 }
 
-.certificate-header p {
-    font-size: 1.2rem;
-    color: #666;
-    margin: 10px 0 0;
-}
-
-.certificate-body {
-    text-align: center;
-    margin: 40px 0;
-}
-
-.certificate-body h3 {
-    font-size: 2.5rem;
-    color: #c5a059;
-    margin: 20px 0;
-    font-family: 'Times New Roman', serif;
-    border-bottom: 2px solid #eee;
-    display: inline-block;
-    padding: 0 40px 10px;
-}
-
-.certificate-body h4 {
-    font-size: 1.8rem;
+.certificate-container.portrait {
+    background: white;
     color: #333;
-    margin: 20px 0;
-}
-
-.certificate-footer {
+    padding: 0;
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    margin: 0 auto;
     display: flex;
-    justify-content: space-around;
-    margin-top: 60px;
+    flex-direction: column;
+    box-sizing: border-box;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    font-family: 'Playfair Display', serif;
 }
 
-.signature,
-.date-section {
-    text-align: center;
+.certificate-container.portrait .certificate-border {
+    border: 2px solid transparent;
+    border-image: linear-gradient(45deg, #00d2ff, #9d50bb) 1;
+    margin: 8mm;
+    height: calc(297mm - 16mm);
+    padding: 10mm;
+    position: relative;
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.97), rgba(255, 255, 255, 0.97)),
+        url('https://www.transparenttextures.com/patterns/cubes.png');
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
 }
 
-.sig-line {
-    width: 200px;
-    height: 1px;
-    background: #333;
-    margin-bottom: 10px;
+/* Secondary internal border for premium look */
+.certificate-container.portrait .certificate-border::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    right: 5px;
+    bottom: 5px;
+    border: 1px solid rgba(0, 210, 255, 0.3);
+    pointer-events: none;
 }
 
-.certificate-id {
-    text-align: center;
-    margin-top: 30px;
+.cert-logo {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    margin-bottom: 2mm;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.university-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    color: #444;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 2mm;
+}
+
+.official-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.8rem;
+    background: linear-gradient(45deg, #00d2ff, #9d50bb);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 2mm 0;
+    font-weight: 900;
+    letter-spacing: 4px;
+}
+
+.body-intro {
+    font-size: 1rem;
+    margin-top: 5mm;
+    color: #666;
+}
+
+.recipient-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.2rem;
+    color: #222;
+    margin: 3mm 0;
+    font-weight: 400;
+}
+
+.recipient-id {
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 5mm;
+}
+
+.achievement-text {
+    font-size: 1.2rem;
+    /* Reduced */
+    color: #666;
+}
+
+.test-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    /* Reduced from 1.8rem */
+    color: #333;
+    margin: 10mm 0 20mm;
+    font-weight: 700;
+}
+
+.score-container {
+    display: flex;
+    justify-content: center;
+    margin: 5mm 0;
+}
+
+.score-box {
+    border: 2px solid #00d2ff;
+    padding: 5mm 20mm;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 4px;
+    background: rgba(0, 210, 255, 0.05);
+}
+
+.score-label {
     font-size: 0.8rem;
+    letter-spacing: 2px;
+    color: #00d2ff;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.score-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #333;
+}
+
+.verification-section {
+    text-align: center;
+    margin-top: 8mm;
+}
+
+.verification-link {
+    font-size: 0.8rem;
+    color: #00d2ff;
+    margin-bottom: 2mm;
+}
+
+.verification-link a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.verification-statement {
+    font-size: 0.7rem;
+    color: #888;
+}
+
+.footer-details {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 5mm;
+    gap: 2mm;
+    font-size: 0.7rem;
     color: #999;
 }
 
-/* Print Styles */
+.signature-section {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    margin-top: auto;
+    padding-bottom: 2mm;
+}
+
+.signature-wrapper {
+    text-align: center;
+    width: 200px;
+}
+
+.signature-img {
+    height: 60px;
+    object-fit: contain;
+    margin-bottom: 5px;
+}
+
+.signature-line {
+    width: 100%;
+    height: 1px;
+    background: #ccc;
+    margin-bottom: 5px;
+}
+
+.signature-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #444;
+}
+
+.legal-note {
+    width: 100%;
+    margin-top: 5mm;
+    text-align: center;
+    font-size: 0.65rem;
+    color: #999;
+    font-style: italic;
+    padding: 0 10mm;
+}
+
+/* --- PORTRAIT CERTIFICATE PRINT STYLES --- */
 @media print {
-    body * {
-        visibility: hidden;
+
+    /* Set page orientation and margins */
+    @page {
+        size: A4 portrait;
+        margin: 0;
     }
 
-    #certificateModal,
-    #certificateModal * {
-        visibility: visible;
+    /* Force background colors and images */
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
     }
 
+    /* Hide EVERYTHING on the page except the modal */
+    body>*:not(#certificateModal) {
+        display: none !important;
+    }
+
+    /* Modal Reset for Print */
     #certificateModal {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        height: 100%;
-        background: white;
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        background: white !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        display: block !important;
+        z-index: 99999 !important;
     }
 
-    .modal-content {
-        box-shadow: none;
+    .certificate-modal-content {
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: none !important;
+        background: white !important;
+        box-shadow: none !important;
+        border: none !important;
+        display: block !important;
     }
 
+    /* The actual A4 sheet */
+    .certificate-container.portrait {
+        width: 210mm !important;
+        height: 297mm !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        background: white !important;
+        overflow: visible !important;
+        /* Ensure nothing is clipped */
+    }
+
+    .certificate-border {
+        display: flex !important;
+        flex-direction: column !important;
+        flex: 1 !important;
+        margin: 10mm !important;
+        /* Slightly reduced margin for better fit */
+        padding: 15mm !important;
+    }
+
+    /* Hide UI elements */
     .close-modal,
-    .btn-primary {
+    .modal-actions,
+    button,
+    .btn {
         display: none !important;
     }
 }
+
+/* Removing loose individual styles that should be inside the cert blocks */
+
+/* LEGACY LANDSCAPE STYLES REMOVED */
 
 .rules-box li {
     margin-bottom: 10px;

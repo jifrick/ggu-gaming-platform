@@ -1,0 +1,404 @@
+/* ========================================
+   PROFESSIONAL ACADEMIC CERTIFICATE STYLES
+   A4 Portrait | Print-First Design
+   ======================================== */
+
+@page {
+    size: A4 portrait;
+    margin: 0;
+}
+
+/* Main Certificate Container */
+.certificate-container.portrait {
+    background: #ffffff;
+    color: #1a1a1a;
+    width: 210mm;
+    height: 297mm;
+    margin: 0 auto;
+    position: relative;
+    box-sizing: border-box;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+/* Tech Corner Accents - Subtle Gaming Elements */
+.tech-corner {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border: 2px solid #00a8cc;
+    opacity: 0.3;
+}
+
+.tech-corner::before {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 2px;
+    background: #00a8cc;
+}
+
+.tech-corner::after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 20px;
+    background: #00a8cc;
+}
+
+.tech-corner-tl {
+    top: 15mm;
+    left: 15mm;
+    border-right: none;
+    border-bottom: none;
+}
+
+.tech-corner-tl::before {
+    top: 0;
+    left: 0;
+}
+
+.tech-corner-tl::after {
+    top: 0;
+    left: 0;
+}
+
+.tech-corner-tr {
+    top: 15mm;
+    right: 15mm;
+    border-left: none;
+    border-bottom: none;
+}
+
+.tech-corner-tr::before {
+    top: 0;
+    right: 0;
+}
+
+.tech-corner-tr::after {
+    top: 0;
+    right: 0;
+}
+
+.tech-corner-bl {
+    bottom: 15mm;
+    left: 15mm;
+    border-right: none;
+    border-top: none;
+}
+
+.tech-corner-bl::before {
+    bottom: 0;
+    left: 0;
+}
+
+.tech-corner-bl::after {
+    bottom: 0;
+    left: 0;
+}
+
+.tech-corner-br {
+    bottom: 15mm;
+    right: 15mm;
+    border-left: none;
+    border-top: none;
+}
+
+.tech-corner-br::before {
+    bottom: 0;
+    right: 0;
+}
+
+.tech-corner-br::after {
+    bottom: 0;
+    right: 0;
+}
+
+/* Certificate Content Area */
+.certificate-content {
+    padding: 20mm 25mm;
+    height: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header Section */
+.cert-header {
+    text-align: center;
+    margin-bottom: 8mm;
+}
+
+.cert-logo {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    margin-bottom: 3mm;
+}
+
+.university-name {
+    font-family: 'Georgia', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: #2c3e50;
+    margin-bottom: 2mm;
+}
+
+.header-divider {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00a8cc, transparent);
+    margin: 0 auto;
+}
+
+/* Certificate Title */
+.cert-title {
+    font-family: 'Georgia', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 6px;
+    color: #00a8cc;
+    text-align: center;
+    margin: 5mm 0 10mm;
+    text-transform: uppercase;
+}
+
+/* Body Content */
+.cert-body {
+    text-align: center;
+    flex: 1;
+}
+
+.intro-text {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 3mm;
+    font-style: italic;
+}
+
+.recipient-name {
+    font-family: 'Brush Script MT', 'Lucida Handwriting', cursive;
+    font-size: 2.5rem;
+    color: #1a1a1a;
+    margin: 5mm 0;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.player-id-label {
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 8mm;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 1px;
+}
+
+.player-id-value {
+    color: #00a8cc;
+    font-weight: 600;
+}
+
+.achievement-text {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 3mm;
+}
+
+.test-title {
+    font-family: 'Georgia', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #2c3e50;
+    letter-spacing: 2px;
+    margin: 5mm 0 8mm;
+    text-transform: uppercase;
+}
+
+/* Score Panel */
+.score-panel {
+    display: inline-block;
+    border: 2px solid #00a8cc;
+    background: rgba(0, 168, 204, 0.05);
+    padding: 8mm 15mm;
+    margin: 5mm 0;
+    text-align: center;
+}
+
+.score-label {
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    color: #00a8cc;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 2mm;
+}
+
+.score-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    font-family: 'Georgia', serif;
+}
+
+/* Verification Area */
+.verification-area {
+    margin-top: auto;
+    padding-top: 5mm;
+}
+
+.tech-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #00a8cc 20%, #00a8cc 80%, transparent);
+    margin-bottom: 4mm;
+}
+
+.verification-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3mm;
+    margin-bottom: 3mm;
+}
+
+.verify-item {
+    text-align: center;
+    font-size: 0.75rem;
+}
+
+.verify-label {
+    color: #666;
+    display: block;
+    margin-bottom: 1mm;
+    font-weight: 600;
+}
+
+.verify-value {
+    color: #1a1a1a;
+    font-family: 'Courier New', monospace;
+    font-size: 0.8rem;
+}
+
+.verify-url {
+    text-align: center;
+    font-size: 0.7rem;
+    color: #666;
+    margin-bottom: 5mm;
+}
+
+.verify-link {
+    color: #00a8cc;
+    text-decoration: none;
+    font-family: 'Courier New', monospace;
+}
+
+.verify-link:hover {
+    text-decoration: underline;
+}
+
+/* Signature Area */
+.signature-area {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 5mm;
+}
+
+.signature-box {
+    text-align: center;
+    width: 180px;
+}
+
+.signature-img {
+    height: 50px;
+    object-fit: contain;
+    margin-bottom: 2mm;
+}
+
+.signature-line {
+    width: 100%;
+    height: 1px;
+    background: #333;
+    margin-bottom: 2mm;
+}
+
+.signature-name {
+    font-size: 0.85rem;
+    color: #1a1a1a;
+    font-weight: 600;
+    font-family: 'Georgia', serif;
+}
+
+/* Footer */
+.cert-footer {
+    text-align: center;
+    padding-top: 3mm;
+    border-top: 1px solid #e0e0e0;
+}
+
+.footer-text {
+    font-size: 0.65rem;
+    color: #888;
+    margin-bottom: 1mm;
+    line-height: 1.4;
+}
+
+.footer-contact {
+    font-size: 0.65rem;
+    color: #999;
+    font-family: 'Courier New', monospace;
+}
+
+/* Print Styles */
+@media print {
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    body>*:not(#certificateModal) {
+        display: none !important;
+    }
+
+    #certificateModal {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        background: white !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        display: block !important;
+        z-index: 99999 !important;
+    }
+
+    .certificate-modal-content {
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: none !important;
+        background: white !important;
+        box-shadow: none !important;
+        border: none !important;
+        display: block !important;
+    }
+
+    .certificate-container.portrait {
+        width: 210mm !important;
+        height: 297mm !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+    }
+
+    .close-modal,
+    .modal-actions,
+    button,
+    .btn {
+        display: none !important;
+    }
+}

@@ -1,9 +1,9 @@
-// Supabase Configuration
+﻿// Supabase Configuration
 const SUPABASE_URL = 'https://edsvkvirkmdhwthypwhj.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVkc3Zrdmlya21kaHd0aHlwd2hqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjU1MzE0MTYsImV4cCI6MjA4MTEwNzQxNn0.sAVKr7ucUGXnSN_zXo3SRvmmeR8Y0a5xWWHVhAWrkm0';
 
 // Initialize Supabase client
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 // Current user data
 let currentUser = null;
@@ -12,38 +12,15 @@ let currentClan = null;
 let clanMembers = [];
 let memberCounter = 0;
 
-// Page Management
-function showPage(pageId) {
-    // Hide all pages
-    document.querySelectorAll('.page').forEach(page => {
-        page.classList.remove('active');
-    });
+// Data definitions
+const tests = [
+    { id: 'freefire', name: 'Free Fire Skill Test', questions: 20 }
+];
+const videos = [
+    { title: 'BGMI Pro Tips', game: 'BGMI' },
+    { title: 'Valorant Aim Training', game: 'Valorant' }
+];
 
-    // Show selected page
-    document.getElementById(pageId).classList.add('active');
-
-    // Update navigation button
-    updateNavButton();
-
-    // Update home page based on login status
-    updateHomePage();
-
-    // Load page data
-    if (pageId === 'videos') loadVideos();
-    else if (pageId === 'tests') loadTests();
-    else if (pageId === 'dashboard' && currentUser) loadDashboard();
-    else if (pageId === 'certificates') loadCertificates();
-    else if (pageId === 'leaderboard') loadLeaderboard();
-    else if (pageId === 'clan') loadClanData();
-    else if (pageId === 'adminDashboard') loadAdminStats();
-
-    // Scroll to top
-    window.scrollTo(0, 0);
-
-    // Close mobile menu
-    document.getElementById('navLinks').classList.remove('active');
-    document.getElementById('mobileMenuBtn').innerHTML = '<i class="fas fa-bars"></i>';
-}
 
 function handleAuthNavClick() {
     if (currentUser) {
@@ -152,7 +129,7 @@ function updatePasswordStrength(password, isNew = false) {
 // Authentication Functions
 async function checkAuth() {
     try {
-        const { data: { session } } = await supabase.auth.getSession();
+        const { data: { session } } = await supabaseClient.auth.getSession();
         if (session) {
             currentUser = session.user;
             await loadUserProfile();
@@ -171,7 +148,7 @@ async function loadUserProfile() {
     try {
         if (!currentUser) return;
 
-        let { data: profile, error } = await supabase
+        let { data: profile, error } = await supabaseClient
             .from('user_profiles')
             .select('*')
             .eq('id', currentUser.id)
@@ -180,7 +157,7 @@ async function loadUserProfile() {
         // If profile not found (old account), create it
         if (error && (error.code === 'PGRST116' || error.message.includes('0 rows'))) {
             console.log('Profile missing (old account?), creating one...');
-            const { data: newProfile, error: createError } = await supabase
+            const { data: newProfile, error: createError } = await supabaseClient
                 .from('user_profiles')
                 .insert([{
                     id: currentUser.id,
@@ -211,31 +188,6 @@ async function loadUserProfile() {
     }
 }
 
-async function loadUserClan() {
-    try {
-        if (!currentUser) return;
-
-        // Check if user has a clan
-        const { data: clans, error } = await supabase
-            .from('clans')
-            .select('*')
-            .eq('leader_id', currentUser.id)
-            .single();
-
-        if (error && error.code !== 'PGRST116') {
-            console.error('Clan load error:', error);
-        }
-
-        currentClan = clans || null;
-
-        // If user has a clan, load clan members
-        if (currentClan) {
-            await loadClanMembers(currentClan.id);
-        }
-    } catch (error) {
-        console.error('Load user clan error:', error);
-    }
-}
 
 // Load and display dashboard data
 function loadDashboard() {
@@ -260,23 +212,6 @@ function loadDashboard() {
     console.log('Dashboard loaded for:', displayName);
 }
 
-async function loadClanMembers(clanId) {
-    try {
-        const { data: members, error } = await supabase
-            .from('clan_members')
-            .select('*')
-            .eq('clan_id', clanId);
-
-        if (error) {
-            console.error('Load clan members error:', error);
-            return;
-        }
-
-        clanMembers = members || [];
-    } catch (error) {
-        console.error('Load clan members error:', error);
-    }
-}
 
 // Create user profile after email verification
 async function createUserProfileAfterVerification() {
@@ -287,7 +222,7 @@ async function createUserProfileAfterVerification() {
         const fullName = currentUser.user_metadata?.full_name || username;
 
         // Check if profile already exists
-        const { data: existingProfile } = await supabase
+        const { data: existingProfile } = await supabaseClient
             .from('user_profiles')
             .select('*')
             .eq('email', currentUser.email)
@@ -299,7 +234,7 @@ async function createUserProfileAfterVerification() {
         }
 
         // Create profile using RPC function
-        const { data, error } = await supabase.rpc('create_user_profile', {
+        const { data, error } = await supabaseClient.rpc('create_user_profile', {
             p_user_id: currentUser.id,
             p_username: username,
             p_email: currentUser.email,
@@ -310,7 +245,7 @@ async function createUserProfileAfterVerification() {
             console.error('RPC error:', error);
 
             // Fallback: Try direct insert
-            const { data: newProfile, error: insertError } = await supabase
+            const { data: newProfile, error: insertError } = await supabaseClient
                 .from('user_profiles')
                 .insert([{
                     id: currentUser.id,
@@ -426,7 +361,7 @@ document.getElementById('profileForm').addEventListener('submit', async function
 
         // Check if username is already taken
         try {
-            const { data: existingUser } = await supabase
+            const { data: existingUser } = await supabaseClient
                 .from('user_profiles')
                 .select('username')
                 .eq('username', username)
@@ -464,7 +399,7 @@ document.getElementById('profileForm').addEventListener('submit', async function
 
         // Re-authenticate user before password change
         try {
-            const { error: reauthError } = await supabase.auth.signInWithPassword({
+            const { error: reauthError } = await supabaseClient.auth.signInWithPassword({
                 email: currentUser.email,
                 password: currentPassword
             });
@@ -493,7 +428,7 @@ document.getElementById('profileForm').addEventListener('submit', async function
             updates.last_username_change = new Date().toISOString();
         }
 
-        const { data: updatedProfile, error: profileError } = await supabase
+        const { data: updatedProfile, error: profileError } = await supabaseClient
             .from('user_profiles')
             .update(updates)
             .eq('id', currentUser.id)
@@ -506,14 +441,14 @@ document.getElementById('profileForm').addEventListener('submit', async function
 
         // Update password if provided
         if (newPassword) {
-            const { error: passwordError } = await supabase.auth.updateUser({
+            const { error: passwordError } = await supabaseClient.auth.updateUser({
                 password: newPassword
             });
 
             if (passwordError) throw passwordError;
 
             // Send email notification about password change
-            await supabase.auth.resetPasswordForEmail(currentUser.email, {
+            await supabaseClient.auth.resetPasswordForEmail(currentUser.email, {
                 redirectTo: window.location.origin,
             });
 
@@ -555,7 +490,7 @@ document.getElementById('forgotPasswordForm').addEventListener('submit', async f
         // Check if identifier is a GGU ID (starts with 'ggu')
         if (identifier.toLowerCase().startsWith('ggu')) {
             // Look up email by GGU ID
-            const { data: profile, error: profileError } = await supabase
+            const { data: profile, error: profileError } = await supabaseClient
                 .from('user_profiles')
                 .select('email')
                 .eq('ggu_id', identifier.toLowerCase())
@@ -571,7 +506,7 @@ document.getElementById('forgotPasswordForm').addEventListener('submit', async f
         }
 
         // Send password reset email
-        const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
             redirectTo: window.location.origin + '?action=reset-password',
         });
 
@@ -602,10 +537,10 @@ async function signInWithGoogle() {
     try {
         showLoading('loginLoading', true);
 
-        const { data, error } = await supabase.auth.signInWithOAuth({
+        const { data, error } = await supabaseClient.auth.signInWithOAuth({
             provider: 'google',
             options: {
-                redirectTo: 'https://fjjvjiewaxkgfexzwomj.supabase.co/auth/v1/callback'
+                redirectTo: window.location.origin
             }
         });
 
@@ -626,10 +561,10 @@ async function signInWithFacebook() {
     try {
         showLoading('loginLoading', true);
 
-        const { data, error } = await supabase.auth.signInWithOAuth({
+        const { data, error } = await supabaseClient.auth.signInWithOAuth({
             provider: 'facebook',
             options: {
-                redirectTo: 'https://fjjvjiewaxkgfexzwomj.supabase.co/auth/v1/callback',
+                redirectTo: window.location.origin,
                 scopes: 'email,public_profile'
             }
         });
@@ -667,7 +602,7 @@ document.getElementById('loginForm').addEventListener('submit', async function (
         // Check if identifier is a GGU ID (starts with 'ggu')
         if (identifier.toLowerCase().startsWith('ggu')) {
             // Look up email by GGU ID
-            const { data: profile, error: profileError } = await supabase
+            const { data: profile, error: profileError } = await supabaseClient
                 .from('user_profiles')
                 .select('email')
                 .eq('ggu_id', identifier.toLowerCase())
@@ -682,7 +617,7 @@ document.getElementById('loginForm').addEventListener('submit', async function (
             email = profile.email;
         }
 
-        const { data, error } = await supabase.auth.signInWithPassword({
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
             email: email,
             password: password
         });
@@ -692,7 +627,7 @@ document.getElementById('loginForm').addEventListener('submit', async function (
                 showAlert('loginAlert', 'Invalid GGU ID/email or password', 'error');
             } else if (error.message.includes('Email not confirmed')) {
                 // Auto-resend verification email and inform the user
-                await supabase.auth.resend({ type: 'signup', email: email });
+                await supabaseClient.auth.resend({ type: 'signup', email: email });
                 showAlert('loginAlert', 'Email not confirmed. A verification link has been sent to your inbox.', 'warning');
             } else {
                 showAlert('loginAlert', error.message, 'error');
@@ -755,7 +690,7 @@ document.getElementById('registerForm').addEventListener('submit', async functio
 
     try {
         // Check if username already exists
-        const { data: existingUsername } = await supabase
+        const { data: existingUsername } = await supabaseClient
             .from('user_profiles')
             .select('username')
             .eq('username', username)
@@ -768,7 +703,7 @@ document.getElementById('registerForm').addEventListener('submit', async functio
         }
 
         // Sign up user
-        const { data, error } = await supabase.auth.signUp({
+        const { data, error } = await supabaseClient.auth.signUp({
             email: email,
             password: password,
             options: {
@@ -831,68 +766,176 @@ function loadVideos() {
 const freeFireQuestions = [
     {
         id: 1,
-        question: "Which character ability helps players recover EP automatically over time without using items?",
-        options: ["Alok", "K", "Maxim", "Dimitri"],
-        answer: 1 // K (Index 1)
+        question: "Which character combination is best for aggressive rush gameplay?",
+        options: ["Maxim + Kapella", "Alok + Jota", "K + Miguel", "Ford + Olivia"],
+        answer: 1
     },
     {
         id: 2,
-        question: "What is the maximum number of players in a standard Battle Royale match in Free Fire?",
-        options: ["40", "50", "60", "100"],
-        answer: 1 // 50
+        question: "Which shotgun requires the most precise timing due to its two-bullet capacity?",
+        options: ["M1014", "SPAS12", "MAG-7", "M1887"],
+        answer: 3
     },
     {
         id: 3,
-        question: "Which gun is known for having the highest damage among the shotguns?",
-        options: ["M1887", "M1014", "SPAS12", "MAG-7"],
-        answer: 0 // M1887
+        question: "What is the main weakness of the AK rifle?",
+        options: ["Low damage", "High recoil", "Low magazine size", "Slow reload speed"],
+        answer: 1
     },
     {
         id: 4,
-        question: "What is the main advantage of using a Gloo Wall?",
-        options: ["Heal teammates", "Block enemy bullets", "Increase movement speed", "Reveal enemies"],
-        answer: 1 // Block enemy bullets
+        question: "Which character ability increases damage when HP is low?",
+        options: ["Hayato", "Jota", "K", "Andrew"],
+        answer: 0
     },
     {
         id: 5,
-        question: "Which mode allows infinite respawn until the safe zone closes?",
-        options: ["Clash Squad", "Lone Wolf", "Team Deathmatch", "Battle Royale (Revival Point)"],
-        answer: 2 // Team Deathmatch
+        question: "Which attachment reduces vertical recoil the most?",
+        options: ["Magazine", "Scope", "Foregrip", "Muzzle"],
+        answer: 2
     },
     {
         id: 6,
-        question: "Which type of ammunition does the AK rifle use?",
-        options: ["AR Ammo", "SMG Ammo", "Shotgun Shells", "Sniper Ammo"],
-        answer: 0 // AR Ammo
+        question: "Which pet marks enemies after being shot?",
+        options: ["Falco", "Dreki", "Ottero", "Rockie"],
+        answer: 1
     },
     {
         id: 7,
-        question: "Which pet ability increases EP conversion speed?",
-        options: ["Falco", "Ottero", "Rockie", "Dreki"],
-        answer: 1 // Ottero
+        question: "In Clash Squad Ranked, how many rounds are needed to win the match?",
+        options: ["5", "6", "7", "8"],
+        answer: 2
     },
     {
         id: 8,
-        question: "When firing at long range, which attachment improves bullet accuracy?",
-        options: ["Magazine", "Foregrip", "Muzzle", "Scope"],
-        answer: 1 // Foregrip
+        question: "Which sniper rifle has the fastest reload speed?",
+        options: ["AWM", "Kar98k", "M82B", "VSS"],
+        answer: 3
     },
     {
         id: 9,
-        question: "Which map in Free Fire is the smallest and fastest-paced?",
-        options: ["Bermuda", "Kalahari", "Purgatory", "Alpine"],
-        answer: 0 // Bermuda
+        question: "What happens if you shoot an enemy through a Gloo Wall?",
+        options: ["Full damage", "Half damage", "No damage", "Random damage"],
+        answer: 2
     },
     {
         id: 10,
-        question: "What happens if a player wears a Level 4 Vest?",
-        options: ["Faster movement", "Reduced damage from bullets", "Extra backpack space", "Automatic HP recovery"],
-        answer: 1 // Reduced damage from bullets
+        question: "Which map has the most open terrain and long-range fights?",
+        options: ["Bermuda", "Alpine", "Kalahari", "Purgatory"],
+        answer: 2
+    },
+    {
+        id: 11,
+        question: "Which character reduces damage taken from armor break?",
+        options: ["Andrew", "Ford", "Leon", "Wukong"],
+        answer: 0
+    },
+    {
+        id: 12,
+        question: "What is the maximum level of helmet available in Free Fire?",
+        options: ["Level 2", "Level 3", "Level 4", "Level 5"],
+        answer: 1
+    },
+    {
+        id: 13,
+        question: "Which weapon can destroy Gloo Walls faster?",
+        options: ["SMGs", "Shotguns", "Pistols", "Melee weapons"],
+        answer: 1
+    },
+    {
+        id: 14,
+        question: "Which character can detect enemies hiding in bushes or prone?",
+        options: ["Moco", "Shirou", "Rafael", "Laura"],
+        answer: 0
+    },
+    {
+        id: 15,
+        question: "Which gun uses special sniper ammo and can penetrate vehicles?",
+        options: ["AWM", "Kar98k", "M82B", "SKS"],
+        answer: 2
+    },
+    {
+        id: 16,
+        question: "Which pet ability reduces skill cooldown time?",
+        options: ["Dreki", "Rockie", "Falco", "Ottero"],
+        answer: 1
+    },
+    {
+        id: 17,
+        question: "What is the maximum number of Gloo Walls a player can carry?",
+        options: ["2", "3", "4", "5"],
+        answer: 2
+    },
+    {
+        id: 18,
+        question: "Which character heals HP after killing enemies?",
+        options: ["Kapella", "Jota", "Miguel", "Leon"],
+        answer: 1
+    },
+    {
+        id: 19,
+        question: "Which SMG is best for close-range headshots?",
+        options: ["MP5", "Vector", "Thompson", "UMP"],
+        answer: 1
+    },
+    {
+        id: 20,
+        question: "Which factor affects bullet spread the MOST while firing?",
+        options: ["Character skin", "Movement speed", "Weapon level", "Backpack size"],
+        answer: 1
     }
 ];
 
 let currentTest = null;
 let userAnswers = {};
+window.showCertificateModal = async function (certData = null) {
+    if (!currentUser) return;
+
+    const cert = certData || window.currentCertificate;
+    if (!cert) {
+        alert('No certificate data available. Please complete a test first.');
+        return;
+    }
+
+    // Update template values
+    const certStudentName = document.getElementById('certStudentName');
+    const certPlayerId = document.getElementById('certPlayerId');
+    const certTestName = document.getElementById('certTestName');
+    const certScore = document.getElementById('certScore');
+    const certDate = document.getElementById('certDate');
+    const certId = document.getElementById('certId');
+    const certVerifyLink = document.getElementById('certVerifyLink');
+
+    const issueDate = new Date(cert.issue_date).toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+    });
+
+    if (certStudentName) certStudentName.innerText = cert.player_name;
+    if (certPlayerId) certPlayerId.innerText = cert.ff_player_id || 'N/A';
+    if (certTestName) certTestName.innerText = cert.test_name;
+
+    // Format score as "20/20 – 100%"
+    const scoreText = `${cert.score}/${cert.total_questions} – ${cert.percentage}%`;
+    if (certScore) certScore.innerText = scoreText;
+
+    if (certDate) certDate.innerText = issueDate;
+    if (certId) certId.innerText = cert.cert_id;
+
+    // Update verification link
+    if (certVerifyLink) {
+        const verifyUrl = `https://gguofficial.com/verify?certId=${cert.cert_id}`;
+        certVerifyLink.innerText = verifyUrl;
+        certVerifyLink.href = verifyUrl;
+    }
+
+    // Show modal
+    const modal = document.getElementById('certificateModal');
+    if (modal) {
+        modal.style.display = 'flex';
+    }
+}
 
 function loadTests() {
     const testsGrid = document.getElementById('testsGrid');
@@ -971,35 +1014,7 @@ function showPage(pageId) {
 }
 
 // Fixed Open Test Function
-window.openTest = function (testId) {
-    if (!currentUser) {
-        showAlert('loginAlert', 'Please login to take skill tests', 'warning');
-        showPage('login');
-        return;
-    }
-
-    const modal = document.getElementById('testModal');
-    if (!modal) {
-        console.error('Test modal not found!');
-        return;
-    }
-
-    if (testId === 'freefire') {
-        currentTest = freeFireQuestions;
-        document.getElementById('testTitle').innerText = "Free Fire Skill Test";
-    } else {
-        return;
-    }
-
-    userAnswers = {};
-    renderQuestions();
-    modal.style.display = 'flex'; // Ensure flex display to show it
-}
-
-function closeTestModal() {
-    document.getElementById('testModal').style.display = 'none';
-    currentTest = null;
-}
+// Removed legacy test modal logic (using activeTestPage instead)
 
 function renderQuestions() {
     const container = document.getElementById('testBody');
@@ -1037,7 +1052,7 @@ function selectOption(questionId, optionIndex) {
     userAnswers[questionId] = optionIndex;
 }
 
-function submitTest() {
+async function submitTest() {
     if (!currentTest) return;
 
     // Calculate score
@@ -1060,9 +1075,14 @@ function submitTest() {
 
     // Store score for certificate check
     window.lastTestScore = percentage;
+    window.lastTestDetails = {
+        score: score,
+        total: total,
+        percentage: percentage,
+        testName: 'Free Fire Hard Level Test'
+    };
 
     // Show results
-    // Return to main tests page behind the modal
     showPage('tests');
 
     document.getElementById('scorePercentage').innerText = `${percentage}%`;
@@ -1071,19 +1091,16 @@ function submitTest() {
     const messageEl = document.getElementById('scoreMessage');
     const claimBtn = document.getElementById('claimCertificateBtn');
 
-    if (percentage >= 70) {
-        messageEl.innerText = "Outstanding! You earned the Free Fire Master Certificate.";
+    // 60% pass threshold for hard level (12/20 questions)
+    if (percentage >= 60) {
+        messageEl.innerText = "Outstanding! You passed the Hard Level test and earned a GGU Certificate!";
         messageEl.style.color = "#00d9ff";
         if (claimBtn) claimBtn.style.display = 'inline-block';
 
-        // Save score/certificate to DB (Placeholder)
-        // saveUserCertificate('freefire', percentage);
-    } else if (percentage >= 50) {
-        messageEl.innerText = "Good job! You passed, but aim for a certificate (70%+)";
-        messageEl.style.color = "#4caf50";
-        if (claimBtn) claimBtn.style.display = 'none';
+        // Auto-generate and save certificate
+        await generateCertificate(score, total, percentage);
     } else {
-        messageEl.innerText = "Keep practicing and try again!";
+        messageEl.innerText = `You need 60% to pass (${Math.ceil(total * 0.6)}/${total} correct). Keep practicing!`;
         messageEl.style.color = "#f44336";
         if (claimBtn) claimBtn.style.display = 'none';
     }
@@ -1091,26 +1108,61 @@ function submitTest() {
     document.getElementById('testResultModal').style.display = 'flex';
 }
 
-// Certificate Logic
-window.showCertificateModal = function () {
-    if (!currentUser) return;
-
-    document.getElementById('testResultModal').style.display = 'none';
-
-    // Populate Certificate Data
-    document.getElementById('certStudentName').textContent = currentUser.user_metadata?.full_name || currentUser.email.split('@')[0] || 'Player';
-    document.getElementById('certTestName').textContent = 'Free Fire Master Class';
-    document.getElementById('certScore').textContent = document.getElementById('scorePercentage').textContent;
-    document.getElementById('certDate').textContent = new Date().toLocaleDateString('en-US', {
-        year: 'numeric', month: 'long', day: 'numeric'
-    });
-
-    // Generate Random Cert ID
-    const certId = 'GGU-CERT-' + Math.floor(1000 + Math.random() * 9000);
-    document.getElementById('certId').textContent = certId;
-
-    document.getElementById('certificateModal').style.display = 'flex';
+// Generate unique certificate ID
+function generateCertificateId() {
+    const year = new Date().getFullYear();
+    const random = Math.floor(1000 + Math.random() * 9000);
+    return `GGU-CERT-${year}-${random}`;
 }
+
+// Generate and save certificate to Supabase
+async function generateCertificate(score, total, percentage) {
+    if (!currentUser || !currentProfile) {
+        console.error('User not logged in');
+        return;
+    }
+
+    try {
+        const certId = generateCertificateId();
+        const verificationUrl = `${window.location.origin}/verify.html?id=${certId}`;
+
+        // Get FF Player ID from profile or prompt
+        const ffPlayerId = currentProfile.ff_player_id || prompt('Enter your Free Fire Player ID:') || 'N/A';
+
+        // Save certificate to Supabase
+        const { data, error } = await supabaseClient
+            .from('certificates')
+            .insert([{
+                cert_id: certId,
+                user_id: currentUser.id,
+                player_name: currentProfile.username || currentUser.email.split('@')[0],
+                ff_player_id: ffPlayerId,
+                test_name: 'Free Fire Hard Level Test',
+                score: score,
+                total_questions: total,
+                percentage: percentage,
+                verification_url: verificationUrl,
+                is_valid: true
+            }])
+            .select()
+            .single();
+
+        if (error) {
+            console.error('Certificate save error:', error);
+            return;
+        }
+
+        // Store certificate data for modal
+        window.currentCertificate = data;
+        console.log('Certificate generated:', certId);
+
+    } catch (err) {
+        console.error('Certificate generation error:', err);
+    }
+}
+
+// Certificate Logic
+
 
 window.downloadCertificate = function () {
     window.print();
@@ -1130,7 +1182,7 @@ async function loadUserClan() {
     if (!currentUser) return;
 
     // Check if user is in a clan
-    const { data, error } = await supabase
+    const { data, error } = await supabaseClient
         .from('clan_members')
         .select(`
             *,
@@ -1176,7 +1228,7 @@ function updateClanUI(hasClan) {
 }
 
 async function loadClanMembers(clanId) {
-    const { data: members, error } = await supabase
+    const { data: members, error } = await supabaseClient
         .from('clan_members')
         .select(`
             role,
@@ -1214,7 +1266,7 @@ window.handleCreateClan = async function (e) {
 
     try {
         // 1. Create Clan
-        const { data: clan, error: clanError } = await supabase
+        const { data: clan, error: clanError } = await supabaseClient
             .from('clans')
             .insert([{
                 name,
@@ -1228,7 +1280,7 @@ window.handleCreateClan = async function (e) {
         if (clanError) throw clanError;
 
         // 2. Add Leader as Member
-        const { error: memberError } = await supabase
+        const { error: memberError } = await supabaseClient
             .from('clan_members')
             .insert([{
                 clan_id: clan.id,
@@ -1250,7 +1302,7 @@ window.handleCreateClan = async function (e) {
 window.searchClans = async function () {
     const query = document.getElementById('searchClanInput').value;
 
-    let dbQuery = supabase.from('clans').select('*').limit(10);
+    let dbQuery = supabaseClient.from('clans').select('*').limit(10);
 
     if (query) {
         dbQuery = dbQuery.ilike('name', `%${query}%`);
@@ -1281,7 +1333,7 @@ window.joinClan = async function (clanId) {
     if (!confirm('Join this clan?')) return;
 
     try {
-        const { error } = await supabase
+        const { error } = await supabaseClient
             .from('clan_members')
             .insert([{
                 clan_id: clanId,
@@ -1303,7 +1355,7 @@ window.leaveClan = async function () {
     if (!confirm('Are you sure you want to leave your clan?')) return;
 
     try {
-        const { error } = await supabase
+        const { error } = await supabaseClient
             .from('clan_members')
             .delete()
             .eq('user_id', currentUser.id);
@@ -1350,37 +1402,63 @@ function closeTestPage() {
 
 // ... renderQuestions ...
 
-function loadCertificates() {
+async function loadCertificates() {
     const certGrid = document.getElementById('certificatesGrid');
 
-    // Strict logic: Show certificate ONLY if they passed the test in THIS session
-    // In a real app, we check database `user_certificates` table
-    const passedFreeFire = window.lastTestScore >= 70;
+    if (!currentUser) {
+        certGrid.innerHTML = '<p class="text-secondary text-center">Please login to view your certificates.</p>';
+        return;
+    }
 
-    if (currentUser && passedFreeFire) {
-        certGrid.innerHTML = `
-           <div class="video-card">
-               <div class="video-thumbnail" style="background: linear-gradient(45deg, #FFD700, #DAA520); display:flex; align-items:center; justify-content:center;">
-                   <i class="fas fa-award fa-4x text-white"></i>
-               </div>
-               <div class="video-info">
-                   <h3>Free Fire Master Certificate</h3>
-                   <p class="text-secondary">Official Certificate of Achievement.</p>
-                   <button class="btn btn-primary btn-sm mt-2" onclick="showCertificateModal()">View & Download</button>
-               </div>
-           </div>
-       `;
-    } else if (currentUser) {
-        certGrid.innerHTML = `
-            <div class="empty-state" style="text-align: center; padding: 40px;">
-                <i class="fas fa-lock fa-3x text-secondary mb-3"></i>
-                <h3>No Certificates Yet</h3>
-                <p class="text-secondary">Complete a Skill Test with 70% or higher to earn a certificate.</p>
-                <button class="btn btn-primary mt-3" onclick="showPage('tests')">Take a Test</button>
-            </div>
-        `;
-    } else {
-        certGrid.innerHTML = '<p class="text-secondary">Please login to view your certificates.</p>';
+    certGrid.innerHTML = '<div class="loading-spinner"><div class="spinner"></div><p>Loading your certificates...</p></div>';
+
+    try {
+        const { data: certs, error } = await supabaseClient
+            .from('certificates')
+            .select('*')
+            .eq('user_id', currentUser.id)
+            .order('created_at', { ascending: false });
+
+        if (error) throw error;
+
+        certGrid.innerHTML = '';
+
+        if (certs && certs.length > 0) {
+            certs.forEach(cert => {
+                const card = document.createElement('div');
+                card.className = 'video-card';
+                card.innerHTML = `
+                   <div class="video-thumbnail" style="background: linear-gradient(45deg, #FFD700, #DAA520); display:flex; align-items:center; justify-content:center;">
+                       <i class="fas fa-award fa-4x text-white"></i>
+                   </div>
+                   <div class="video-info">
+                       <h3>${cert.test_name}</h3>
+                       <p class="text-secondary">Passed: ${cert.percentage}%</p>
+                       <p class="text-small text-muted">Issued: ${new Date(cert.issue_date).toLocaleDateString()}</p>
+                       <button class="btn btn-primary btn-sm mt-2 view-cert-btn">View Certificate</button>
+                   </div>
+                `;
+
+                // Add event listener
+                const btn = card.querySelector('.view-cert-btn');
+                if (btn) btn.onclick = () => showCertificateModal(cert);
+
+                certGrid.appendChild(card);
+            });
+        } else {
+            certGrid.innerHTML = `
+                <div class="empty-state" style="text-align: center; padding: 40px; width: 100%;">
+                    <i class="fas fa-certificate fa-3x text-secondary mb-3"></i>
+                    <h3>No Certificates Yet</h3>
+                    <p class="text-secondary">Complete the Free Fire Skill Test with 60% or higher to earn one!</p>
+                    <button class="btn btn-primary mt-3" onclick="showPage('tests')">Go to Tests</button>
+                </div>
+            `;
+        }
+
+    } catch (err) {
+        console.error('Load certificates error:', err);
+        certGrid.innerHTML = '<p class="text-danger text-center">Failed to load certificates. Please try again later.</p>';
     }
 }
 
@@ -1389,7 +1467,7 @@ async function loadLeaderboard() {
     tbody.innerHTML = '<tr><td colspan="6" class="text-center">Loading rankings...</td></tr>';
 
     try {
-        const { data: players, error } = await supabase
+        const { data: players, error } = await supabaseClient
             .from('user_profiles')
             .select('*')
             .order('total_score', { ascending: false })
@@ -1462,12 +1540,9 @@ function loadClanDashboard() {
     console.log('Loading clan dashboard...');
 }
 
-function loadAdminStats() {
-    console.log('Loading admin stats...');
-}
 
 function logout() {
-    supabase.auth.signOut().then(() => {
+    supabaseClient.auth.signOut().then(() => {
         currentUser = null;
         currentProfile = null;
         userClan = null;
@@ -1500,7 +1575,7 @@ document.getElementById('adminLoginForm').addEventListener('submit', handleAdmin
 
 async function loadAdminStats() {
     // 1. Total Gamers (from DB)
-    const { count: gamerCount } = await supabase
+    const { count: gamerCount } = await supabaseClient
         .from('user_profiles')
         .select('*', { count: 'exact', head: true });
 
@@ -1513,7 +1588,7 @@ async function loadAdminStats() {
     // 3. Certificates (Placeholder or estimate based on scores)
     // For now, we'll just show a placeholder number or query if we had a table
     // Let's count Clans instead as it's a "Big" metric
-    const { count: clanCount } = await supabase
+    const { count: clanCount } = await supabaseClient
         .from('clans')
         .select('*', { count: 'exact', head: true });
 
@@ -1539,7 +1614,7 @@ async function manageUsers() {
     modal.style.display = 'block'; // Show immediately with loading state
 
     try {
-        const { data: users, error } = await supabase
+        const { data: users, error } = await supabaseClient
             .from('user_profiles')
             .select('*')
             .order('joined_at', { ascending: false });
@@ -1585,9 +1660,13 @@ function viewAnalytics() {
     alert('Analytics Dashboard Coming Soon!');
 }
 
+function manageCertificates() {
+    alert('Certificate Management Coming Soon!');
+}
+
 function resendVerificationEmail() {
     if (!currentUser || !currentUser.email) return;
-    supabase.auth.resend({
+    supabaseClient.auth.resend({
         type: 'signup',
         email: currentUser.email
     }).then(() => alert('Verification email sent!'));
@@ -1609,3 +1688,4 @@ document.getElementById('mobileMenuBtn').addEventListener('click', function () {
 window.addEventListener('load', async () => {
     await checkAuth();
 });
+

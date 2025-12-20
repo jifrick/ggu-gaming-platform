@@ -11,8 +11,12 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display:wght@400;700&family=Great+Vibes&display=swap"
+        rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="certificate-styles.css">
 </head>
 
 <body>
@@ -1006,6 +1010,14 @@
                             <button class="btn btn-primary" onclick="viewAnalytics()">View Analytics</button>
                         </div>
                     </div>
+
+                    <div class="tool-card">
+                        <h4>Certificate Management</h4>
+                        <p>View and verify all issued certificates.</p>
+                        <div class="tool-actions">
+                            <button class="btn btn-primary" onclick="manageCertificates()">Manage Certificates</button>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="text-center mt-4">
@@ -1141,46 +1153,91 @@
 
     <!-- Certificate Modal -->
     <div id="certificateModal" class="test-modal" style="display: none;">
-        <div class="test-modal-content certificate-modal-content" style="max-width: 800px;">
+        <div class="test-modal-content certificate-modal-content">
             <span class="close-modal" onclick="closeModal('certificateModal')">&times;</span>
 
-            <div id="certificateToPrint" class="certificate-container">
-                <div class="certificate-border">
-                    <div class="certificate-header">
-                        <i class="fas fa-award certificate-icon"></i>
-                        <h2>Certificate of Achievement</h2>
-                        <p>Global Gaming University</p>
+            <div id="certificateToPrint" class="certificate-container portrait">
+                <!-- Corner Tech Accents -->
+                <div class="tech-corner tech-corner-tl"></div>
+                <div class="tech-corner tech-corner-tr"></div>
+                <div class="tech-corner tech-corner-bl"></div>
+                <div class="tech-corner tech-corner-br"></div>
+
+                <div class="certificate-content">
+                    <!-- Header Section -->
+                    <div class="cert-header">
+                        <img src="https://i.pinimg.com/736x/08/83/4c/08834c1f8750b37deb9af4c3abe62404.jpg"
+                            alt="GGU Logo" class="cert-logo">
+                        <div class="university-name">GLOBAL GAMING UNIVERSITY</div>
+                        <div class="header-divider"></div>
                     </div>
 
-                    <div class="certificate-body">
-                        <p>This certifies that</p>
-                        <h3 id="certStudentName">Player Name</h3>
-                        <p>has successfully completed the skill assessment for</p>
-                        <h4 id="certTestName">Free Fire Master Class</h4>
-                        <p>with a score of <span id="certScore">100%</span></p>
-                    </div>
+                    <!-- Certificate Title -->
+                    <h1 class="cert-title">OFFICIAL CERTIFICATE</h1>
 
-                    <div class="certificate-footer">
-                        <div class="signature">
-                            <div class="sig-line"></div>
-                            <p>GGU Instructor</p>
+                    <!-- Body Content -->
+                    <div class="cert-body">
+                        <p class="intro-text">This is to certify that</p>
+
+                        <h2 id="certStudentName" class="recipient-name">Jifri CK</h2>
+
+                        <p class="player-id-label">Free Fire Player ID: <span id="certPlayerId"
+                                class="player-id-value">123456789</span></p>
+
+                        <p class="achievement-text">has successfully completed the</p>
+
+                        <h3 id="certTestName" class="test-title">FREE FIRE HARD LEVEL TEST</h3>
+
+                        <!-- Score Panel -->
+                        <div class="score-panel">
+                            <div class="score-label">SCORE</div>
+                            <div id="certScore" class="score-value">20/20 – 100%</div>
                         </div>
-                        <div class="date-section">
-                            <p id="certDate">December 12, 2025</p>
-                            <div class="sig-line"></div>
-                            <p>Date</p>
+                    </div>
+
+                    <!-- Verification Section -->
+                    <div class="verification-area">
+                        <div class="tech-divider"></div>
+                        <div class="verification-grid">
+                            <div class="verify-item">
+                                <span class="verify-label">Certificate ID:</span>
+                                <span id="certId" class="verify-value">GGU-CERT-2025-XXXX</span>
+                            </div>
+                            <div class="verify-item">
+                                <span class="verify-label">Issue Date:</span>
+                                <span id="certDate" class="verify-value">December 20, 2025</span>
+                            </div>
+                        </div>
+                        <p class="verify-url">Verify at: <a href="#" id="certVerifyLink"
+                                class="verify-link">https://gguofficial.com/verify?certId=GGU-CERT-2025-XXXX</a></p>
+                    </div>
+
+                    <!-- Signature Section -->
+                    <div class="signature-area">
+                        <div class="signature-box">
+                            <img src="uploaded_image_1766220899239.png" alt="Director Signature" class="signature-img">
+                            <div class="signature-line"></div>
+                            <div class="signature-name">Director, GGU</div>
                         </div>
                     </div>
 
-                    <div class="certificate-id">
-                        ID: <span id="certId">GGU-CERT-0000</span>
+                    <!-- Footer Disclaimer -->
+                    <div class="cert-footer">
+                        <p class="footer-text">This certificate is auto-generated and officially issued by GGU (Global
+                            Gaming University).</p>
+                        <p class="footer-contact">Contact: support@gguofficial.com</p>
                     </div>
                 </div>
             </div>
 
-            <button class="btn btn-primary mt-4" style="width: 100%;" onclick="downloadCertificate()">
-                <i class="fas fa-download"></i> Download Certificate
-            </button>
+            <div class="modal-actions mt-4" style="display: flex; gap: 15px;">
+                <button class="btn btn-primary" style="flex: 1;" onclick="window.print()">
+                    <i class="fas fa-print"></i> Print Certificate
+                </button>
+                <button class="btn btn-secondary" style="flex: 1;" onclick="closeModal('certificateModal')">
+                    Close
+                </button>
+            </div>
         </div>
     </div>
 
@@ -1225,6 +1282,31 @@
                         </tr>
                     </thead>
                     <tbody id="userListBody">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Certificate Management Modal -->
+    <div id="certificateManagementModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 900px;">
+            <span class="close-modal" onclick="closeModal('certificateManagementModal')">&times;</span>
+            <h2 class="text-center mb-4">Certificate Management</h2>
+            <div class="table-container" style="max-height: 400px; overflow-y: auto;">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>ID</th>
+                            <th>Player</th>
+                            <th>Test</th>
+                            <th>Score</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="certListBody">
                         <!-- Populated by JS -->
                     </tbody>
                 </table>
